@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsPulse - Edge Traffic</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>OpsPulse <span>edge traffic</span></h1>
+    <form id="upload" class="upload">
+      <label>Access log <input type="file" name="log" accept=".log,.txt" required></label>
+      <label class="check"><input type="checkbox" name="replace" checked> Replace current data</label>
+      <button type="submit">Ingest</button>
+    </form>
+  </header>
+  <main>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <section class="stats" aria-label="Totals">
+      <div><span>Requests</span><strong id="total">-</strong></div>
+      <div><span>Error rate</span><strong id="errors">-</strong></div>
+      <div><span>p95 latency</span><strong id="p95">-</strong></div>
+      <div><span>Anomalous hours</span><strong id="anomaly-count">-</strong></div>
+    </section>
+    <section class="panel">
+      <h2>Requests per hour (UTC)</h2>
+      <div id="chart" class="chart" role="img" aria-label="Requests per hour bar chart"></div>
+    </section>
+    <div class="split">
+      <section class="panel">
+        <h2>Top routes</h2>
+        <table><thead><tr><th scope="col">Route</th><th scope="col" class="num">Requests</th></tr></thead><tbody id="routes"></tbody></table>
+      </section>
+      <section class="panel">
+        <h2>Anomalies</h2>
+        <ul id="anomalies" class="list"></ul>
+        <p class="hint" id="ingest-info"></p>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
